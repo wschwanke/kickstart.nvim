@@ -103,6 +103,15 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- wrap org files (no spell, unlike the text filetypes above)
+vim.api.nvim_create_autocmd("FileType", {
+  group = augroup("org_wrap"),
+  pattern = { "org" },
+  callback = function()
+    vim.opt_local.wrap = true
+  end,
+})
+
 -- Fix conceallevel for json files
 vim.api.nvim_create_autocmd({ "FileType" }, {
   group = augroup("json_conceal"),
