@@ -35,7 +35,7 @@ require("lazy").setup({
         "gzip",
         -- "matchit",
         -- "matchparen",
-        -- "netrwPlugin",
+        "netrwPlugin", -- replaced by yazi (lua/plugins/yazi.lua)
         "tarPlugin",
         "tohtml",
         "tutor",

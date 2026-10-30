@@ -70,7 +70,7 @@ return {
             org_toggle_archive_tag = { "<leader>oX", desc = "Org: Toggle ARCHIVE Tag" },
             org_show_help = { "g?", desc = "Org: Show Help" },
             -- export (needs emacs and/or pandoc on $PATH)
-            -- NOTE: <leader>oe is taken by the Explore mapping below, so this is <leader>oE
+            -- NOTE: <leader>oe is taken by the yazi mapping below, so this is <leader>oE
             org_export = { "<leader>oE", desc = "Org: [E]xport" },
             -- everything else: explicitly disabled
             org_refile = false, -- replaced by telescope-orgmode <leader>or
@@ -136,8 +136,8 @@ return {
         require("snacks").picker.files({ cwd = vim.fn.expand("~/.org") })
       end, { desc = "Org: [F]ind Files" })
       vim.keymap.set("n", "<leader>oe", function()
-        vim.cmd.Explore(vim.fn.expand("~/.org"))
-      end, { desc = "Org: [E]xplore Directory" })
+        require("yazi").yazi(nil, vim.fn.expand("~/.org"))
+      end, { desc = "Org: [E]xplore Directory (Yazi)" })
     end,
   },
 }

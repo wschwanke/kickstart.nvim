@@ -2,7 +2,6 @@ local map = vim.keymap.set
 
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
-map('n', '<leader>b', vim.cmd.Ex, { desc = 'Open File [B]rowser' })
 -- Set highlight on search, but clear on pressing <Esc> in normal mode
 map('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = 'Clear Search Highlight' })
 

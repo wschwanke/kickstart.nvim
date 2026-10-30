@@ -1,7 +1,32 @@
 return {
   "folke/snacks.nvim",
+  -- the dashboard has to be set up before UIEnter, so snacks can't lazy-load
+  lazy = false,
+  priority = 1000,
+  init = function()
+    -- `nvim <dir>`: cd into it and drop the directory buffer so the dashboard
+    -- shows instead of yazi
+    if vim.fn.argc(-1) == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
+      vim.cmd.cd(vim.fn.argv(0))
+      vim.cmd("argdelete * | silent 0file | bwipeout #")
+    end
+  end,
   ---@type snacks.Config
   opts = {
+    dashboard = {
+      preset = {
+        keys = {
+          { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+          { icon = "󰉋 ", key = "b", desc = "Browse Files", action = ":Yazi cwd" },
+          { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+          { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+          { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+          { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+          { icon = "󰒲 ", key = "L", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
+          { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+        },
+      },
+    },
     picker = {},
     scratch = {},
     image = {},
