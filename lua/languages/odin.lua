@@ -3,13 +3,31 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
-        -- Use the system ols (pacman) so it matches the installed odin compiler.
-        -- The Arch package ships no `builtin/` folder; a copy matching the ols
-        -- version lives in ~/.local/share/ols/builtin.
+        -- ols, odinfmt and odin are source builds symlinked into ~/.local/bin
+        -- (~/Tools/ols, ~/Tools/Odin) so ols always matches the compiler; keep
+        -- Mason from installing (and PATH-shadowing) its own copy. ols finds
+        -- `builtin/` next to its resolved binary and the core collection via
+        -- `odin root`, so no extra env is needed.
         ols = {
           mason = false,
-          cmd = { "/usr/bin/ols" },
-          cmd_env = { OLS_BUILTIN_FOLDER = vim.fn.expand("~/.local/share/ols/builtin") },
+          cmd = { "ols" },
+        },
+      },
+    },
+  },
+  {
+    "stevearc/conform.nvim",
+    opts = {
+      formatters_by_ft = {
+        odin = { "odinfmt" },
+      },
+      formatters = {
+        -- odinfmt -stdin looks for odinfmt.json upward from its cwd; start at
+        -- the buffer's directory instead of Neovim's cwd.
+        odinfmt = {
+          cwd = function(_, ctx)
+            return vim.fs.dirname(ctx.filename)
+          end,
         },
       },
     },

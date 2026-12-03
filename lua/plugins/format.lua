@@ -39,7 +39,6 @@ return {
         lua = { "stylua" },
         sh = { "shfmt" },
         cs = { "csharpier" },
-        odin = { "odinfmt" },
         gleam = { "gleam" },
       },
       formatters = {
