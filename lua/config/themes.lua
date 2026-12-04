@@ -12,7 +12,6 @@ return {
       integrations = {
         blink_cmp = true,
         treesitter = true,
-        telescope = true,
         which_key = true,
         gitsigns = true,
         fidget = true,

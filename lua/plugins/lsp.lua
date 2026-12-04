@@ -2,6 +2,9 @@ return {
   {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
+    -- lazy replaces list-valued opts instead of concatenating them; `tools` is
+    -- set from several files, so it has to be extended.
+    opts_extend = { "tools" },
     dependencies = {
       "saghen/blink.cmp",
       {
@@ -58,18 +61,24 @@ return {
             vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = "LSP: " .. desc })
           end
 
-          map("n", "K", vim.lsp.buf.hover, "Hover")
-          map("i", "<C-s>", vim.lsp.buf.signature_help, "Signature Help")
+          -- Neovim puts no size limit on these floats; long docs scroll instead.
+          local float = { max_width = 80, max_height = 20 }
+          map("n", "K", function()
+            vim.lsp.buf.hover(float)
+          end, "Hover")
+          map("i", "<C-s>", function()
+            vim.lsp.buf.signature_help(float)
+          end, "Signature Help")
 
-          map("n", "gd", "<cmd>Telescope lsp_definitions<cr>", "Goto Definition")
-          map("n", "gr", "<cmd>Telescope lsp_references<cr>", "Goto References")
-          map("n", "gI", "<cmd>Telescope lsp_implementations<cr>", "Goto Implementation")
-          map("n", "gD", vim.lsp.buf.declaration, "Goto Declaration")
-
-          map("n", "<leader>lt", "<cmd>Telescope lsp_type_definitions<cr>", "[T]ype Definition")
+          -- gd / gr / gI / gD / gy are global Snacks picker maps (lua/plugins/snacks.lua).
+          map("n", "<leader>lt", function()
+            Snacks.picker.lsp_type_definitions()
+          end, "[T]ype Definition")
           map("n", "<leader>lr", vim.lsp.buf.rename, "[R]ename")
           map({ "n", "x" }, "<leader>la", vim.lsp.buf.code_action, "Code [A]ction")
-          map("n", "<leader>lw", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", "[W]orkspace Symbols")
+          map("n", "<leader>lw", function()
+            Snacks.picker.lsp_workspace_symbols()
+          end, "[W]orkspace Symbols")
           map("n", "<leader>le", vim.diagnostic.open_float, "Diagnostic [E]rror Float")
           map("n", "<leader>lc", vim.lsp.codelens.run, "[C]odelens Run")
           map("n", "<leader>li", function()
@@ -82,6 +91,11 @@ return {
               virtual_lines = not on,
             })
           end, "Toggle [V]irtual Lines")
+
+          -- Code lenses stay hidden until enabled; `<leader>lc` / `grx` run them.
+          if client:supports_method("textDocument/codeLens") then
+            vim.lsp.codelens.enable(true, { bufnr = event.buf })
+          end
 
           if client:supports_method("textDocument/documentHighlight") then
             local hl = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })

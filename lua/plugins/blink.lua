@@ -1,20 +1,11 @@
 return {
-  -- blink.compat for emoji (if using Option B)
-  {
-    "saghen/blink.compat",
-    version = "2.*",
-    lazy = true,
-    opts = {},
-  },
-
-  -- blink.cmp configuration
   {
     "saghen/blink.cmp",
     version = "1.*",
+    event = { "InsertEnter", "CmdlineEnter" },
     dependencies = {
-      "rafamadriz/friendly-snippets",
       "moyiz/blink-emoji.nvim",
-      "onsails/lspkind-nvim",
+      "nvim-mini/mini.icons",
     },
 
     ---@module 'blink.cmp'
@@ -87,10 +78,6 @@ return {
       },
 
       appearance = {
-        -- sets the fallback highlight groups to nvim-cmp's highlight groups
-        -- useful for when your theme doesn't support blink.cmp
-        -- will be removed in a future release, assuming themes add support
-        use_nvim_cmp_as_default = false,
         -- set to 'mono' for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
         -- adjusts spacing to ensure icons are aligned
         nerd_font_variant = "mono",
@@ -126,8 +113,10 @@ return {
                     if dev_icon then
                       icon = dev_icon
                     end
-                  else
-                    icon = require("lspkind").symbolic(ctx.kind)
+                  elseif not ctx.item.kind_icon then
+                    -- A source that sets its own icon keeps it, e.g. the colour
+                    -- swatch on Tailwind and CSS colour items.
+                    icon = MiniIcons.get("lsp", ctx.kind)
                   end
 
                   return icon .. ctx.icon_gap
@@ -144,7 +133,8 @@ return {
                       hl = dev_hl
                     end
                   end
-                  return hl
+                  -- Priority above the cursor line so the selected row keeps its icon colour.
+                  return { { group = hl, priority = 20000 } }
                 end,
               },
             },
@@ -154,6 +144,8 @@ return {
           auto_show = true,
           auto_show_delay_ms = 200,
         },
+        -- Preview of the selected item, inline after the cursor.
+        ghost_text = { enabled = true },
       },
 
       sources = {
@@ -166,8 +158,40 @@ return {
             module = "orgmode.org.autocompletion.blink",
             fallbacks = { "buffer" },
           },
+          snippets = {
+            opts = {
+              -- Only the snippets in <config>/snippets; no friendly-snippets.
+              friendly_snippets = false,
+              extended_filetypes = {
+                javascriptreact = { "javascript" },
+                typescript = { "javascript" },
+                typescriptreact = { "javascript" },
+              },
+            },
+          },
+          emoji = {
+            module = "blink-emoji",
+            name = "Emoji",
+            score_offset = 15,
+            opts = { insert = true },
+            -- `:` is everywhere in code, so only offer emoji in prose.
+            should_show_items = function()
+              return vim.tbl_contains({ "gitcommit", "markdown", "text" }, vim.bo.filetype)
+            end,
+          },
         },
-        default = { "lsp", "path", "snippets", "buffer" },
+        default = { "lsp", "path", "snippets", "buffer", "emoji" },
+      },
+
+      term = {
+        enabled = true,
+        -- blink has no shell source, so offer words from visible buffers and
+        -- paths. Only in a plain :terminal, not inside Yazi or other TUIs.
+        sources = function()
+          return vim.bo.filetype == "" and { "buffer", "path" } or {}
+        end,
+        -- Up and Down stay with the shell for history.
+        keymap = { preset = "inherit", ["<Up>"] = {}, ["<Down>"] = {} },
       },
 
       cmdline = {

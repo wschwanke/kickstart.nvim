@@ -3,7 +3,7 @@ return {
     "nvim-orgmode/orgmode",
     event = "VeryLazy",
     dependencies = {
-      "akinsho/org-bullets.nvim",
+      "nvim-orgmode/org-bullets.nvim",
     },
     ft = { "org" },
     config = function()
@@ -113,6 +113,7 @@ return {
   },
   {
     "nvim-orgmode/org-bullets.nvim",
+    lazy = true, -- loaded as an orgmode dependency
     config = function()
       require("org-bullets").setup()
     end,
@@ -122,7 +123,7 @@ return {
     event = "VeryLazy",
     dependencies = {
       "nvim-orgmode/orgmode",
-      "nvim-telescope/telescope.nvim",
+      "folke/snacks.nvim",
     },
     config = function()
       local tom = require("telescope-orgmode")

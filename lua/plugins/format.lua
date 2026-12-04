@@ -27,7 +27,7 @@ return {
       },
     },
     opts = {
-      notify_on_error = false,
+      notify_on_error = true,
       format_on_save = false,
       default_format_opts = {
         timeout_ms = 3000,
@@ -43,12 +43,12 @@ return {
       },
       formatters = {
         injected = { options = { ignore_errors = true } },
-        csharpier = {
-          command = "csharpier",
-          args = { "format", "--write-stdout" },
-          stdin = true,
-        },
       },
     },
+  },
+  {
+    -- Mason packages for the formatters above (see `tools` in lua/plugins/lsp.lua).
+    "neovim/nvim-lspconfig",
+    opts = { tools = { "stylua", "shfmt", "csharpier" } },
   },
 }

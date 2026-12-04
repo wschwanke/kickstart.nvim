@@ -2,8 +2,8 @@
 -- Implementation lives in lua/utils/docgen/ (TeamoXtremo.util.docgen).
 return {
   {
-    -- A real, unique dir: lazy.nvim dedupes plugins by directory, so `dir = "."` would get
-    -- merged into any other `dir = "."` spec (e.g. uuid.lua) and the two configs would clobber each other.
+    -- A real, unique dir: lazy.nvim dedupes plugins by directory, and `dir = "."` would also
+    -- put whatever directory nvim is started in on the runtimepath.
     dir = vim.fs.joinpath(vim.fn.stdpath("config"), "lua", "utils", "docgen"),
     name = "docgen",
     cmd = { "DocGen", "DocModel", "DocGenCancel" },

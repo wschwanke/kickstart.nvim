@@ -18,8 +18,10 @@ local supported = {
 
 return {
   {
-    "mason-org/mason.nvim",
-    opts = { ensure_installed = { "biome" } },
+    -- The server gives lint diagnostics and installs the `biome` Mason package
+    -- the formatter below uses. It only starts in projects with a biome config.
+    "neovim/nvim-lspconfig",
+    opts = { servers = { biome = {} } },
   },
 
   {

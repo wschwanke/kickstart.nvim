@@ -1,5 +1,7 @@
 return {
   'laytan/cloak.nvim',
+  event = { 'BufReadPre', 'BufNewFile' },
+  cmd = { 'CloakEnable', 'CloakDisable', 'CloakToggle', 'CloakPreviewLine' },
   config = function()
     require('cloak').setup {
       enabled = true,

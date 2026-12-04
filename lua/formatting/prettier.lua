@@ -67,8 +67,8 @@ M.has_parser = M.memoize(M.has_parser)
 
 return {
   {
-    "mason-org/mason.nvim",
-    opts = { ensure_installed = { "prettier" } },
+    "neovim/nvim-lspconfig",
+    opts = { tools = { "prettier" } },
   },
 
   -- conform

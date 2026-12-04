@@ -27,6 +27,9 @@ return {
         },
       },
     },
+    bigfile = {},
+    quickfile = {},
+    input = {},
     picker = {},
     scratch = {},
     image = {},
@@ -45,13 +48,6 @@ return {
         Snacks.scratch.select()
       end,
       desc = "Select Scratch Buffer",
-    },
-    {
-      "<leader><space>",
-      function()
-        Snacks.picker.smart()
-      end,
-      desc = "Smart Find Files",
     },
     -- git
     {
@@ -96,7 +92,7 @@ return {
       end,
       desc = "Git: Log [F]ile",
     },
-    -- find
+    -- find (file search and grep are in lua/plugins/fff.lua)
     {
       "<leader>sb",
       function()
@@ -110,13 +106,6 @@ return {
         Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
       end,
       desc = "Search: [N]vim Config Files",
-    },
-    {
-      "<leader>sf",
-      function()
-        Snacks.picker.files()
-      end,
-      desc = "Search: [F]iles",
     },
     {
       "<leader>sG",
@@ -145,21 +134,6 @@ return {
         Snacks.picker.grep_buffers()
       end,
       desc = "Search: Grep Open [B]uffers",
-    },
-    {
-      "<leader>sg",
-      function()
-        Snacks.picker.grep()
-      end,
-      desc = "Search: [G]rep",
-    },
-    {
-      "<leader>sw",
-      function()
-        Snacks.picker.grep_word()
-      end,
-      desc = "Search: Grep [W]ord/Selection",
-      mode = { "n", "x" },
     },
     -- search
     {

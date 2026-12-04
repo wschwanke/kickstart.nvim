@@ -64,9 +64,6 @@ map("n", "N", "'nN'[v:searchforward].'zv'", { expr = true, desc = "Prev Search R
 map("x", "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
 map("o", "N", "'nN'[v:searchforward]", { expr = true, desc = "Prev Search Result" })
 
--- save file
-map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
-
 -- better indenting
 map("x", "<", "<gv", { desc = "Indent Left (keep selection)" })
 map("x", ">", ">gv", { desc = "Indent Right (keep selection)" })
@@ -112,6 +109,20 @@ map("n", "]e", diagnostic_goto(true, "ERROR"), { desc = "Next Error" })
 map("n", "[e", diagnostic_goto(false, "ERROR"), { desc = "Prev Error" })
 map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
 map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
+
+-- uuid
+local function insert_uuid()
+  local id = vim.fn.system('uuidgen'):gsub('%s+', '')
+  vim.api.nvim_put({ id }, 'c', false, true)
+end
+map('n', '<leader>Gu', insert_uuid, { desc = 'Generate: [U]UID v4' })
+map('i', '<C-g>', insert_uuid, { desc = 'Insert UUID v4' })
+
+-- undotree: built into Neovim 0.12 as an opt-in package
+map('n', '<leader>ut', function()
+  vim.cmd.packadd('nvim.undotree')
+  require('undotree').open()
+end, { desc = 'Undotree: [T]oggle' })
 
 -- stylua: ignore start
 

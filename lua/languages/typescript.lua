@@ -3,9 +3,8 @@ return {
     'neovim/nvim-lspconfig',
     opts = {
       servers = {
-        ts_ls = {
-          enabled = false,
-        },
+        -- Only starts in projects that have an ESLint config file.
+        eslint = {},
         vtsls = {
           filetypes = {
             'javascript',
@@ -57,11 +56,6 @@ return {
             },
           },
         },
-      },
-      setup = {
-        ts_ls = function()
-          return true
-        end,
       },
     },
   },
