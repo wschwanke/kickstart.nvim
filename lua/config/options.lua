@@ -51,10 +51,11 @@ opt.pumheight = 10 -- Maximum number of entries in a popup
 opt.relativenumber = true -- Relative line numbers
 opt.ruler = false -- Disable the default ruler
 opt.scrolloff = 4 -- Lines of context
+opt.scrolloffpad = 1 -- Keep that context at the end of the file too
 opt.sessionoptions = { "buffers", "curdir", "tabpages", "winsize", "help", "globals", "skiprtp", "folds" }
 opt.shiftround = true -- Round indent
 opt.shiftwidth = 2 -- Size of an indent
-opt.shortmess:append({ W = true, I = true, c = true, C = true })
+opt.shortmess:append({ W = true, I = true, c = true, C = true, u = true })
 opt.showmode = false -- Dont show mode since we have a statusline
 opt.sidescrolloff = 8 -- Columns of context
 opt.signcolumn = "yes" -- Always show the signcolumn, otherwise it would shift the text each time
@@ -83,4 +84,11 @@ opt.colorcolumn = "100" -- Show vertical line at column 100
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
+
+-- Over SSH, keep this Neovim running if the connection drops; `:connect`
+-- from a new session reattaches to it.
+-- (`nvim --headless` has no UI to mark, and the command errors without one.)
+if (vim.env.SSH_CONNECTION or vim.env.SSH_TTY) and #vim.api.nvim_list_uis() > 0 then
+  vim.cmd("silent detach!")
+end
 

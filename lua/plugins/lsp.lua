@@ -88,7 +88,8 @@ return {
             local on = vim.diagnostic.config().virtual_lines
             vim.diagnostic.config({
               virtual_text = on and true or false,
-              virtual_lines = not on,
+              -- 'wrap' is off, so wrap long messages instead of scrolling them sideways.
+              virtual_lines = not on and { overflow = "wrap" } or false,
             })
           end, "Toggle [V]irtual Lines")
 

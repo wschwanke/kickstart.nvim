@@ -31,10 +31,8 @@ map({ 'n', 'v' }, '<leader>d', [["_d]], { desc = '[D]elete to Black Hole' })
 map({ 'n', 'v' }, '<leader>c', [["_c]], { desc = '[C]hange to Black Hole' })
 
 -- better up/down
-map({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
-map({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
-map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
-map({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
+map({ "n", "x" }, { "j", "<Down>" }, "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
+map({ "n", "x" }, { "k", "<Up>" }, "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
 -- Resize window using <ctrl> arrow keys
 map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })
@@ -51,10 +49,12 @@ map("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc 
 map("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move Up" })
 
 -- buffers
-map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
-map("n", "[b", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
-map("n", "]b", "<cmd>bnext<cr>", { desc = "Next Buffer" })
+map("n", { "<S-h>", "[b" }, "<cmd>bprevious<cr>", { desc = "Prev Buffer" })
+map("n", { "<S-l>", "]b" }, "<cmd>bnext<cr>", { desc = "Next Buffer" })
+
+-- file browser: the builtin directory listing (:help dir)
+map("n", "<leader>b", "<Plug>(nvim-dir-up)", { desc = "Open File [B]rowser" })
+map("n", "<leader>B", "<cmd>edit .<cr>", { desc = "Open File [B]rowser in CWD" })
 
 -- https://github.com/mhinz/vim-galore#saner-behavior-of-n-and-n
 map("n", "n", "'Nn'[v:searchforward].'zv'", { expr = true, desc = "Next Search Result" })

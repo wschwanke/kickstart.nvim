@@ -35,11 +35,10 @@ require("lazy").setup({
         "gzip",
         -- "matchit",
         -- "matchparen",
-        "netrwPlugin", -- replaced by yazi (lua/plugins/yazi.lua)
+        "netrwPlugin", -- replaced by the builtin directory browser (:help dir)
         "tarPlugin",
-        "tohtml",
         "tutor",
-        "zipPlugin",
+        "zip",
       },
     },
   },

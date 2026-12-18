@@ -186,7 +186,7 @@ return {
       term = {
         enabled = true,
         -- blink has no shell source, so offer words from visible buffers and
-        -- paths. Only in a plain :terminal, not inside Yazi or other TUIs.
+        -- paths. Only in a plain :terminal, not inside TUIs that set a filetype.
         sources = function()
           return vim.bo.filetype == "" and { "buffer", "path" } or {}
         end,
